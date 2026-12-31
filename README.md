@@ -11,7 +11,7 @@ Categorises noisy bank-transaction narrations into **18 spend categories** and t
 
 - [x] Phase 0 — Project scaffold
 - [x] Phase 1 — Synthetic transaction generator (2M rows, noisy merchant strings) — see [docs/DATA.md](docs/DATA.md)
-- [ ] Phase 2 — TF-IDF + logistic-regression baseline
+- [x] Phase 2 — TF-IDF + logistic-regression baseline (test macro-F1 0.952) — see [docs/BASELINE.md](docs/BASELINE.md)
 - [ ] Phase 3 — DistilBERT + tabular fusion model
 - [ ] Phase 4 — Optuna tuning, MLflow tracking & model registry
 - [ ] Phase 5 — Insights layer (subscriptions, spikes, duplicates)
@@ -38,6 +38,9 @@ pytest
 
 # generate the 2M-transaction dataset (~50 s) -> data/raw/
 python -m spendsense.data.generator --workers 4
+
+# train the baseline (~4 min) -> artifacts/baseline/, reports/baseline.json
+python -m spendsense.models.baseline --workers 3
 ```
 
 Sample narrations (from [`data_samples/transactions_sample.csv`](data_samples/transactions_sample.csv)):

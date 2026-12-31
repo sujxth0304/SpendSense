@@ -17,7 +17,7 @@ python -m spendsense.data.generator --workers 4      # ~50 s, writes data/raw/
 | Distinct narration strings | ~2.0M (near-unique — models must generalise, not memorise) |
 | Categories | 18 |
 | Split | by **user**: 80 / 10 / 10 (train 1.63M · val 201k · test 200k) |
-| Test txns at merchants unseen in train | 10.5% |
+| Test txns at payees unseen in train | 10.5% (9.3% private individuals, 1.2% merchants) |
 
 ## Columns
 

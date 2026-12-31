@@ -1,0 +1,509 @@
+{
+  "config": {
+    "seed": 42,
+    "vocab_rows": 100000,
+    "chunk_rows": 50000,
+    "epochs": 3,
+    "alphas": [
+      1e-07,
+      1e-06,
+      1e-05
+    ],
+    "variants": {
+      "word": {
+        "analyzer": "word",
+        "ngram_range": [
+          1,
+          2
+        ],
+        "min_df": 3,
+        "max_features": 200000
+      },
+      "char": {
+        "analyzer": "char_wb",
+        "ngram_range": [
+          2,
+          4
+        ],
+        "min_df": 5,
+        "max_features": 200000
+      }
+    }
+  },
+  "n_train": 1627543,
+  "variants": {
+    "word": {
+      "history": [
+        {
+          "alpha": 1e-07,
+          "epoch": 1,
+          "val_macro_f1": 0.8821134223624854,
+          "val_accuracy": 0.8767396317945048
+        },
+        {
+          "alpha": 1e-06,
+          "epoch": 1,
+          "val_macro_f1": 0.8841713827062576,
+          "val_accuracy": 0.8775150105371983
+        },
+        {
+          "alpha": 1e-05,
+          "epoch": 1,
+          "val_macro_f1": 0.8720926498070146,
+          "val_accuracy": 0.8659638554216867
+        },
+        {
+          "alpha": 1e-07,
+          "epoch": 2,
+          "val_macro_f1": 0.8823842019497055,
+          "val_accuracy": 0.8770477951409599
+        },
+        {
+          "alpha": 1e-06,
+          "epoch": 2,
+          "val_macro_f1": 0.8848574540940768,
+          "val_accuracy": 0.8780170185693268
+        },
+        {
+          "alpha": 1e-05,
+          "epoch": 2,
+          "val_macro_f1": 0.8720668670166826,
+          "val_accuracy": 0.8661030259652471
+        },
+        {
+          "alpha": 1e-07,
+          "epoch": 3,
+          "val_macro_f1": 0.8809906873996666,
+          "val_accuracy": 0.8770726470237385
+        },
+        {
+          "alpha": 1e-06,
+          "epoch": 3,
+          "val_macro_f1": 0.8848359261409539,
+          "val_accuracy": 0.8782307447612231
+        },
+        {
+          "alpha": 1e-05,
+          "epoch": 3,
+          "val_macro_f1": 0.8721325369562547,
+          "val_accuracy": 0.8661726112370273
+        }
+      ],
+      "best": {
+        "alpha": 1e-06,
+        "epoch": 2,
+        "val_macro_f1": 0.8848574540940768,
+        "val_accuracy": 0.8780170185693268
+      },
+      "test": {
+        "n": 199696,
+        "accuracy": 0.8714295729508853,
+        "macro_f1": 0.8800398440358091,
+        "per_class": {
+          "groceries": {
+            "precision": 0.6879272499216055,
+            "recall": 0.8949536980377759,
+            "f1": 0.7779018846515257,
+            "support": 24513
+          },
+          "dining": {
+            "precision": 0.9474324441741246,
+            "recall": 0.8140958638196207,
+            "f1": 0.8757177850058226,
+            "support": 13394
+          },
+          "food_delivery": {
+            "precision": 0.9488967153022353,
+            "recall": 0.9069176341279109,
+            "f1": 0.9274323849666315,
+            "support": 14557
+          },
+          "transport": {
+            "precision": 0.9866378620579292,
+            "recall": 0.8281953119752837,
+            "f1": 0.9005002373388834,
+            "support": 14889
+          },
+          "fuel": {
+            "precision": 0.9878048780487805,
+            "recall": 0.822029702970297,
+            "f1": 0.8973250472845177,
+            "support": 8080
+          },
+          "shopping_online": {
+            "precision": 0.873248744382765,
+            "recall": 0.8925363053022628,
+            "f1": 0.8827871864248255,
+            "support": 14805
+          },
+          "shopping_retail": {
+            "precision": 0.8267832580074671,
+            "recall": 0.8146176185866408,
+            "f1": 0.8206553540081919,
+            "support": 10330
+          },
+          "utilities": {
+            "precision": 0.8954034892057675,
+            "recall": 0.8590645062671965,
+            "f1": 0.8768576666536646,
+            "support": 13084
+          },
+          "telecom": {
+            "precision": 0.80625537667445,
+            "recall": 0.8797184042909822,
+            "f1": 0.841386386225913,
+            "support": 14915
+          },
+          "subscriptions": {
+            "precision": 0.9249157708968394,
+            "recall": 0.9547336461495998,
+            "f1": 0.9395882001412507,
+            "support": 18115
+          },
+          "entertainment": {
+            "precision": 0.9845058626465661,
+            "recall": 0.8101309441764301,
+            "f1": 0.8888468809073724,
+            "support": 5804
+          },
+          "travel": {
+            "precision": 0.9778441623101817,
+            "recall": 0.7895477386934673,
+            "f1": 0.8736654804270463,
+            "support": 4975
+          },
+          "health": {
+            "precision": 0.993234100135318,
+            "recall": 0.7447995941146626,
+            "f1": 0.8512612351406205,
+            "support": 5913
+          },
+          "education": {
+            "precision": 0.9967577582213988,
+            "recall": 0.7051114023591087,
+            "f1": 0.8259451161005565,
+            "support": 3052
+          },
+          "rent_housing": {
+            "precision": 0.9863250822226068,
+            "recall": 0.7631931422448432,
+            "f1": 0.8605300913690251,
+            "support": 7466
+          },
+          "insurance": {
+            "precision": 0.9974665218964893,
+            "recall": 0.8833333333333333,
+            "f1": 0.9369369369369369,
+            "support": 3120
+          },
+          "transfers": {
+            "precision": 0.7828272672431128,
+            "recall": 0.9626012239599431,
+            "f1": 0.8634561534836008,
+            "support": 16177
+          },
+          "cash_withdrawal": {
+            "precision": 0.9998463429625076,
+            "recall": 1.0,
+            "f1": 0.9999231655781791,
+            "support": 6507
+          }
+        },
+        "top_confusions": [
+          {
+            "true": "shopping_retail",
+            "pred": "groceries",
+            "n": 1270
+          },
+          {
+            "true": "transport",
+            "pred": "groceries",
+            "n": 1269
+          },
+          {
+            "true": "dining",
+            "pred": "groceries",
+            "n": 1175
+          },
+          {
+            "true": "rent_housing",
+            "pred": "transfers",
+            "n": 1167
+          },
+          {
+            "true": "utilities",
+            "pred": "telecom",
+            "n": 887
+          },
+          {
+            "true": "health",
+            "pred": "groceries",
+            "n": 835
+          },
+          {
+            "true": "shopping_online",
+            "pred": "groceries",
+            "n": 823
+          },
+          {
+            "true": "groceries",
+            "pred": "transfers",
+            "n": 780
+          },
+          {
+            "true": "fuel",
+            "pred": "groceries",
+            "n": 724
+          },
+          {
+            "true": "groceries",
+            "pred": "shopping_retail",
+            "n": 665
+          }
+        ]
+      },
+      "test_unseen_merchants": {
+        "n": 2297,
+        "accuracy": 0.696560731388768,
+        "macro_f1": 0.7725963175487013
+      }
+    },
+    "char": {
+      "history": [
+        {
+          "alpha": 1e-07,
+          "epoch": 1,
+          "val_macro_f1": 0.9521714194894755,
+          "val_accuracy": 0.9503260567020557
+        },
+        {
+          "alpha": 1e-06,
+          "epoch": 1,
+          "val_macro_f1": 0.9518943168708327,
+          "val_accuracy": 0.949481092687582
+        },
+        {
+          "alpha": 1e-05,
+          "epoch": 1,
+          "val_macro_f1": 0.9431302086512962,
+          "val_accuracy": 0.9409916895303988
+        },
+        {
+          "alpha": 1e-07,
+          "epoch": 2,
+          "val_macro_f1": 0.9533294336212735,
+          "val_accuracy": 0.951235635611754
+        },
+        {
+          "alpha": 1e-06,
+          "epoch": 2,
+          "val_macro_f1": 0.952291291110737,
+          "val_accuracy": 0.9497246411388127
+        },
+        {
+          "alpha": 1e-05,
+          "epoch": 2,
+          "val_macro_f1": 0.9431564789202933,
+          "val_accuracy": 0.9410413932959562
+        },
+        {
+          "alpha": 1e-07,
+          "epoch": 3,
+          "val_macro_f1": 0.9538261480073439,
+          "val_accuracy": 0.9516630879955466
+        },
+        {
+          "alpha": 1e-06,
+          "epoch": 3,
+          "val_macro_f1": 0.952418345960407,
+          "val_accuracy": 0.9498389597995944
+        },
+        {
+          "alpha": 1e-05,
+          "epoch": 3,
+          "val_macro_f1": 0.9431818544387155,
+          "val_accuracy": 0.9410563044256233
+        }
+      ],
+      "best": {
+        "alpha": 1e-07,
+        "epoch": 3,
+        "val_macro_f1": 0.9538261480073439,
+        "val_accuracy": 0.9516630879955466
+      },
+      "test": {
+        "n": 199696,
+        "accuracy": 0.9493730470314878,
+        "macro_f1": 0.9519316940512638,
+        "per_class": {
+          "groceries": {
+            "precision": 0.935659540137152,
+            "recall": 0.9462326112674907,
+            "f1": 0.9409163742571446,
+            "support": 24513
+          },
+          "dining": {
+            "precision": 0.9791505791505791,
+            "recall": 0.9466925489024937,
+            "f1": 0.9626480412997267,
+            "support": 13394
+          },
+          "food_delivery": {
+            "precision": 0.9691820870881199,
+            "recall": 0.967850518650821,
+            "f1": 0.9685158451914484,
+            "support": 14557
+          },
+          "transport": {
+            "precision": 0.981711573363116,
+            "recall": 0.9445899657465243,
+            "f1": 0.9627930857436249,
+            "support": 14889
+          },
+          "fuel": {
+            "precision": 0.9816431322207959,
+            "recall": 0.9464108910891089,
+            "f1": 0.9637051039697543,
+            "support": 8080
+          },
+          "shopping_online": {
+            "precision": 0.9470927890425674,
+            "recall": 0.9527862208713272,
+            "f1": 0.9499309741068723,
+            "support": 14805
+          },
+          "shopping_retail": {
+            "precision": 0.9637462235649547,
+            "recall": 0.9264278799612778,
+            "f1": 0.9447186574531096,
+            "support": 10330
+          },
+          "utilities": {
+            "precision": 0.9209747210202688,
+            "recall": 0.9272393763375114,
+            "f1": 0.9240964314278097,
+            "support": 13084
+          },
+          "telecom": {
+            "precision": 0.8372148715799557,
+            "recall": 0.9375796178343949,
+            "f1": 0.884559428173825,
+            "support": 14915
+          },
+          "subscriptions": {
+            "precision": 0.977003977984851,
+            "recall": 0.989732266077836,
+            "f1": 0.983326934678879,
+            "support": 18115
+          },
+          "entertainment": {
+            "precision": 0.9852332072753467,
+            "recall": 0.9426257753273605,
+            "f1": 0.9634586598573567,
+            "support": 5804
+          },
+          "travel": {
+            "precision": 0.9745638007147361,
+            "recall": 0.9318592964824121,
+            "f1": 0.9527332511302918,
+            "support": 4975
+          },
+          "health": {
+            "precision": 0.9813016900395541,
+            "recall": 0.9230509047860646,
+            "f1": 0.9512854030501089,
+            "support": 5913
+          },
+          "education": {
+            "precision": 0.9889206576125804,
+            "recall": 0.9066186107470511,
+            "f1": 0.945982905982906,
+            "support": 3052
+          },
+          "rent_housing": {
+            "precision": 0.9899489470325462,
+            "recall": 0.831100991159925,
+            "f1": 0.9035969127712247,
+            "support": 7466
+          },
+          "insurance": {
+            "precision": 0.998017839444995,
+            "recall": 0.9682692307692308,
+            "f1": 0.9829184968277208,
+            "support": 3120
+          },
+          "transfers": {
+            "precision": 0.9070709343533779,
+            "recall": 0.9967855597453175,
+            "f1": 0.9498144548506803,
+            "support": 16177
+          },
+          "cash_withdrawal": {
+            "precision": 0.9995391705069124,
+            "recall": 1.0,
+            "f1": 0.999769532150265,
+            "support": 6507
+          }
+        },
+        "top_confusions": [
+          {
+            "true": "rent_housing",
+            "pred": "transfers",
+            "n": 1103
+          },
+          {
+            "true": "utilities",
+            "pred": "telecom",
+            "n": 836
+          },
+          {
+            "true": "telecom",
+            "pred": "utilities",
+            "n": 524
+          },
+          {
+            "true": "groceries",
+            "pred": "telecom",
+            "n": 391
+          },
+          {
+            "true": "shopping_retail",
+            "pred": "groceries",
+            "n": 381
+          },
+          {
+            "true": "dining",
+            "pred": "food_delivery",
+            "n": 271
+          },
+          {
+            "true": "shopping_online",
+            "pred": "groceries",
+            "n": 264
+          },
+          {
+            "true": "transport",
+            "pred": "groceries",
+            "n": 248
+          },
+          {
+            "true": "shopping_online",
+            "pred": "telecom",
+            "n": 244
+          },
+          {
+            "true": "food_delivery",
+            "pred": "telecom",
+            "n": 213
+          }
+        ]
+      },
+      "test_unseen_merchants": {
+        "n": 2297,
+        "accuracy": 0.9085764040052242,
+        "macro_f1": 0.8916712297399175
+      }
+    }
+  },
+  "selected": "char"
+}
