@@ -1,0 +1,35 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+.pytest_cache/
+.ruff_cache/
+
+# Data & artefacts (generated, too large for git)
+/data/
+/artifacts/
+/mlruns/
+/mlartifacts/
+*.parquet
+*.onnx
+*.pt
+*.bin
+*.safetensors
+
+# Notebooks
+.ipynb_checkpoints/
+
+# Web
+web/node_modules/
+web/.next/
+web/.vercel/
+
+# Env / OS / IDE
+.env
+.env.*
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
