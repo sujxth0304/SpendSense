@@ -249,7 +249,9 @@ class UserSim:
                 cmult = amult = 1.0
                 if spike and spike["category"] == cat and spike["month_idx"] == m:
                     cmult, amult = spike["count_mult"], spike["amount_mult"]
-                lam = self.activity * self.cat_w[cat] * cmult * seasonal
+                lam = self.activity * self.cat_w[cat] * seasonal
+                if cmult > 1.0:
+                    lam = max(lam * cmult, lam + 4.0)  # a spike adds at least ~4 extra txns
                 n = int(self.np.poisson(lam))
                 if n == 0:
                     continue
@@ -411,7 +413,8 @@ class UserSim:
             return None
         spike = {
             "event_type": "spike", "user_id": self.uid,
-            "category": self.rng.choice(DISCRETIONARY),
+            # spike a category the user actually uses, otherwise it drowns in Poisson noise
+            "category": self.rng.choices(DISCRETIONARY, [self.cat_w[c] for c in DISCRETIONARY])[0],
             "month_idx": self.rng.randint(3, self.cfg.months - 1),
             "count_mult": round(self.rng.uniform(2.5, 4.0), 2),
             "amount_mult": round(self.rng.uniform(1.0, 1.6), 2),
