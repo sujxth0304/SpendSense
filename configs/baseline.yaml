@@ -1,0 +1,18 @@
+# TF-IDF + logistic-regression baseline (narration text only).
+# Each variant is trained for every alpha; the best (variant, alpha, epoch) is chosen on val.
+seed: 42
+vocab_rows: 100000      # train rows used to learn vocabulary and idf
+chunk_rows: 50000       # rows featurised / fed to SGD at a time (bounds memory)
+epochs: 3
+alphas: [1.0e-7, 1.0e-6, 1.0e-5]
+variants:
+  word:
+    analyzer: word
+    ngram_range: [1, 2]
+    min_df: 3
+    max_features: 200000
+  char:
+    analyzer: char_wb
+    ngram_range: [2, 4]
+    min_df: 5
+    max_features: 200000
