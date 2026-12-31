@@ -10,7 +10,7 @@ Categorises noisy bank-transaction narrations into **18 spend categories** and t
 ## Roadmap
 
 - [x] Phase 0 — Project scaffold
-- [ ] Phase 1 — Synthetic transaction generator (2M rows, noisy merchant strings)
+- [x] Phase 1 — Synthetic transaction generator (2M rows, noisy merchant strings) — see [docs/DATA.md](docs/DATA.md)
 - [ ] Phase 2 — TF-IDF + logistic-regression baseline
 - [ ] Phase 3 — DistilBERT + tabular fusion model
 - [ ] Phase 4 — Optuna tuning, MLflow tracking & model registry
@@ -35,7 +35,20 @@ Categorises noisy bank-transaction narrations into **18 spend categories** and t
 python -m venv .venv && source .venv/bin/activate   # Windows: .venv\Scripts\activate
 pip install -e ".[dev]"
 pytest
+
+# generate the 2M-transaction dataset (~50 s) -> data/raw/
+python -m spendsense.data.generator --workers 4
 ```
+
+Sample narrations (from [`data_samples/transactions_sample.csv`](data_samples/transactions_sample.csv)):
+
+| narration | channel | amount | category |
+|---|---|---:|---|
+| `UPI-KIRANAKART TECHNOLOGIES-kiranakar@apl-KKBK0104774-313897243052-paid via app` | UPI | 265.00 | groceries |
+| `ACH/RELIANCE JIO/124129398861` | AUTOPAY | 299.00 | telecom |
+| `IPAY/HTST  T NAGAR/241727086` | CARD_ONLINE | 499.00 | subscriptions |
+| `UPI/651036370934/order/billdeskin@okaxis/CNRB` | UPI | 2985.00 | travel |
+| `POS 4821XXXXXXXX6372 golden opticals ernakulam` | POS | 1246.00 | shopping_retail |
 
 ## License
 
